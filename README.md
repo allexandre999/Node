@@ -1,1 +1,3 @@
 OLA MUNDO
+O que é um projeto Node.js?
+Rodar JavaScript não significa, por si só, que você tem um projeto Node.js — até porque é possível executar um script isolado no navegador ou diretamente pelo terminal. Na prática, o que estrutura um projeto no ecossistema Node.js é a presença de um arquivo especial na raiz da pasta: o package.json. Ele funciona como o manifesto do projeto, reunindo metadados e configurações como o nome da aplicação (name), a versão (version), o arquivo de entrada (main ou exports), os scripts de execução e a lista de dependências que o gerenciador de pacotes (como o npm) vai instalar e controlar. Em resumo, é o package.json que qualifica formalmente uma pasta como um pacote — e, por convenção, como um projeto — Node.js.
