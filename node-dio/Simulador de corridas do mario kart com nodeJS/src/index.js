@@ -14,8 +14,13 @@ const player2 = {
     PONTOS: 0
 }
 
-console.log(rollDice());
-
-function rollDice() {
+async function rollDice() {
     return Math.floor(Math.random() * 6) + 1;
 }
+
+(async function main()
+{
+    const diceResult = await rollDice();
+    console.log(`O resultado do dado é: ${diceResult}`);
+})();
+
