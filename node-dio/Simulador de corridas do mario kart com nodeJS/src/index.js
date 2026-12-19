@@ -18,15 +18,36 @@ async function rollDice() {
     return Math.floor(Math.random() * 6) + 1;
 }
 
+async function getBlocoRandomico()
+{
+    const randomNumber = Math.random();
+    let result = '';
+
+    switch (true) {
+        case (randomNumber < 0.33):
+            result = 'RETA';
+            break;
+        case (randomNumber < 0.66):
+            result = 'CURVA';
+            break;
+        default:
+            result = 'CONFRONTO';
+    }
+    return result;
+}
+
 async function playRaceEngine(player1, player2)
 {
-    console.log(player1.NOME, player1.VELOCIDADE, player1.MANOBRABILIDADE, player1.PODER, player1.PONTOS)
-    console.log(player2.NOME, player2.VELOCIDADE, player2.MANOBRABILIDADE, player2.PODER, player2.PONTOS)
+    for (let round = 1; round <= 5; round++) {
+        console.log(`🏆🚨 rodada ${round} `);
+        let bloco = await getBlocoRandomico();
+        console.log(`🏆🚨 bloco sorteado: ${bloco} `);
+    }  
 }
 
 (async function main()
 {
-    console.log(`🚨 corrida entre ${player1.NOME} e ${player2.NOME} começando!`)
+    console.log(`🏆🚨 corrida entre ${player1.NOME} e ${player2.NOME} começando!`)
 
     await playRaceEngine(player1, player2);
 })();
