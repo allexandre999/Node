@@ -18,9 +18,16 @@ async function rollDice() {
     return Math.floor(Math.random() * 6) + 1;
 }
 
+async function playRaceEngine(player1, player2)
+{
+    console.log(player1.NOME, player1.VELOCIDADE, player1.MANOBRABILIDADE, player1.PODER, player1.PONTOS)
+    console.log(player2.NOME, player2.VELOCIDADE, player2.MANOBRABILIDADE, player2.PODER, player2.PONTOS)
+}
+
 (async function main()
 {
-    const diceResult = await rollDice();
-    console.log(`O resultado do dado é: ${diceResult}`);
+    console.log(`🚨 corrida entre ${player1.NOME} e ${player2.NOME} começando!`)
+
+    await playRaceEngine(player1, player2);
 })();
 
