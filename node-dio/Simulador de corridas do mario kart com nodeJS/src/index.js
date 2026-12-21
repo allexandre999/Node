@@ -42,6 +42,9 @@ async function logRowResult(NomeJogador, bloco, diceResult, atributo, totalTestS
 
 async function playRaceEngine(player1, player2)
 {
+    console.log(`🏆🚨 pontuação inicial: ${player1.NOME}: ${player1.PONTOS} x ${player2.NOME}: ${player2.PONTOS} `);
+    console.log("\n");
+    
     for (let round = 1; round <= 5; round++) {
         console.log(`🏆🚨 rodada ${round} `);
         let bloco = await getBlocoRandomico();
@@ -55,10 +58,10 @@ async function playRaceEngine(player1, player2)
         let totalTestSkill2 = 0;
 
         if (bloco === 'RETA') {
-            totalTestSkill1 = player1.MANOBRABILIDADE + diceResult1;
-            totalTestSkill2 = player2.MANOBRABILIDADE + diceResult2;
-            await logRowResult(player1.NOME, bloco, diceResult1, player1.MANOBRABILIDADE, totalTestSkill1);
-            await logRowResult(player2.NOME, bloco, diceResult2, player2.MANOBRABILIDADE, totalTestSkill2);
+            totalTestSkill1 = player1.VELOCIDADE + diceResult1;
+            totalTestSkill2 = player2.VELOCIDADE + diceResult2;
+            await logRowResult(player1.NOME, bloco, diceResult1, player1.VELOCIDADE, totalTestSkill1);
+            await logRowResult(player2.NOME, bloco, diceResult2, player2.VELOCIDADE, totalTestSkill2);
         }
 
         if (bloco === "CURVA") {
@@ -69,10 +72,10 @@ async function playRaceEngine(player1, player2)
         }
 
         if (bloco === 'CONFRONTO') {
-            let powerResult1 = player1.PODER + diceResult1;
-            let powerResult2 = player2.PODER + diceResult2;
-            await logRowResult(player1.NOME, bloco, diceResult1, player1.PODER, powerResult1);
-            await logRowResult(player2.NOME, bloco, diceResult2, player2.PODER, powerResult2);
+            totalTestSkill1 = player1.PODER + diceResult1;
+            totalTestSkill2 = player2.PODER + diceResult2;
+            await logRowResult(player1.NOME, bloco, diceResult1, player1.PODER, totalTestSkill1);
+            await logRowResult(player2.NOME, bloco, diceResult2, player2.PODER, totalTestSkill2);
         }
         console.log("\n");
 
@@ -90,7 +93,7 @@ async function playRaceEngine(player1, player2)
         }
 
         console.log(`🏆🚨 pontuação atual: ${player1.NOME}: ${player1.PONTOS} x ${player2.NOME}: ${player2.PONTOS} `);
-        console.log("\n");
+        console.log("\n ----------------------------------------------------------------------------------------------");
     }
 }
 
