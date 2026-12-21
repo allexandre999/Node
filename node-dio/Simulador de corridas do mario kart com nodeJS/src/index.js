@@ -36,18 +36,76 @@ async function getBlocoRandomico()
     return result;
 }
 
+async function logRowResult(NomeJogador, bloco, diceResult, atributo, totalTestSkill){
+     console.log(`🚨 ${NomeJogador} rolou 🎲 de ${bloco}: ${diceResult} + ${atributo} e totalizou ${totalTestSkill} `);
+}
+
 async function playRaceEngine(player1, player2)
 {
     for (let round = 1; round <= 5; round++) {
         console.log(`🏆🚨 rodada ${round} `);
         let bloco = await getBlocoRandomico();
         console.log(`🏆🚨 bloco sorteado: ${bloco} `);
-    }  
+     
+
+        let diceResult1 = await rollDice();
+        let diceResult2 = await rollDice();
+
+        let totalTestSkill1 = 0;
+        let totalTestSkill2 = 0;
+
+        if (bloco === 'RETA') {
+            totalTestSkill1 = player1.MANOBRABILIDADE + diceResult1;
+            totalTestSkill2 = player2.MANOBRABILIDADE + diceResult2;
+            await logRowResult(player1.NOME, bloco, diceResult1, player1.MANOBRABILIDADE, totalTestSkill1);
+            await logRowResult(player2.NOME, bloco, diceResult2, player2.MANOBRABILIDADE, totalTestSkill2);
+        }
+
+        if (bloco === "CURVA") {
+            totalTestSkill1 = player1.MANOBRABILIDADE + diceResult1;
+            totalTestSkill2 = player2.MANOBRABILIDADE + diceResult2;
+            await logRowResult(player1.NOME, bloco, diceResult1, player1.MANOBRABILIDADE, totalTestSkill1);
+            await logRowResult(player2.NOME, bloco, diceResult2, player2.MANOBRABILIDADE, totalTestSkill2);
+        }
+
+        if (bloco === 'CONFRONTO') {
+            let powerResult1 = player1.PODER + diceResult1;
+            let powerResult2 = player2.PODER + diceResult2;
+            await logRowResult(player1.NOME, bloco, diceResult1, player1.PODER, powerResult1);
+            await logRowResult(player2.NOME, bloco, diceResult2, player2.PODER, powerResult2);
+        }
+        console.log("\n");
+
+        if (totalTestSkill1 > totalTestSkill2) {
+            player1.PONTOS++;
+            console.log(`🏆🚨 ${player1.NOME} venceu a rodada ${round} `);
+        }
+        if (totalTestSkill2 > totalTestSkill1) {
+            player2.PONTOS++;
+            console.log(`🏆🚨 ${player2.NOME} venceu a rodada ${round} `);
+        }
+
+        if (totalTestSkill1 === totalTestSkill2) {
+            console.log(`🏆🚨 rodada ${round} empatou! `);
+        }
+
+        console.log(`🏆🚨 pontuação atual: ${player1.NOME}: ${player1.PONTOS} x ${player2.NOME}: ${player2.PONTOS} `);
+        console.log("\n");
+    }
 }
 
 (async function main()
 {
+    console.log(`jogador 1: ${player1.NOME}
+             🏎️ velocidade: ${player1.VELOCIDADE} 
+             ⤴️ manobrabilidade: ${player1.MANOBRABILIDADE} 
+             🗡️ poder: ${player1.PODER} `);
+    console.log(`jogador 2: ${player2.NOME}
+             🏎️ velocidade: ${player2.VELOCIDADE} 
+             ⤴️ manobrabilidade: ${player2.MANOBRABILIDADE} 
+             🗡️ poder: ${player2.PODER} `);
     console.log(`🏆🚨 corrida entre ${player1.NOME} e ${player2.NOME} começando!`)
+    console.log("\n");
 
     await playRaceEngine(player1, player2);
 })();
