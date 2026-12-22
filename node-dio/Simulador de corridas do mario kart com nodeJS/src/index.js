@@ -72,10 +72,27 @@ async function playRaceEngine(player1, player2)
         }
 
         if (bloco === 'CONFRONTO') {
-            totalTestSkill1 = player1.PODER + diceResult1;
-            totalTestSkill2 = player2.PODER + diceResult2;
-            await logRowResult(player1.NOME, bloco, diceResult1, player1.PODER, totalTestSkill1);
-            await logRowResult(player2.NOME, bloco, diceResult2, player2.PODER, totalTestSkill2);
+            let powerResult1 = player1.PODER + diceResult1;
+            let powerResult2 = player2.PODER + diceResult2;
+            console.log(`🚨 ${player1.NOME} confrontou com ${player2.NOME}! `);
+            await logRowResult(player1.NOME, bloco, diceResult1, player1.PODER, powerResult1);
+            await logRowResult(player2.NOME, bloco, diceResult2, player2.PODER, powerResult2);
+        
+
+            if (powerResult1 > powerResult2 && player2.PONTOS > 0)
+            {
+                player2.PONTOS--;
+                console.log(`🏆🚨 ${player1.NOME} venceu o confronto e ${player2.NOME} perdeu 1 ponto! `);
+            }
+
+            if (powerResult2 > powerResult1 && player1.PONTOS > 0)
+            {
+                player1.PONTOS--;
+                console.log(`🏆🚨 ${player2.NOME} venceu o confronto e ${player1.NOME} perdeu 1 ponto! `);
+            }
+
+            powerResult1 === powerResult2 ? console.log(`🏆🚨 ${bloco} empatou! Nenhum ponto modificado! `) : "";
+
         }
         console.log("\n");
 
