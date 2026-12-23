@@ -99,31 +99,46 @@ async function playRaceEngine(player1, player2)
         if (totalTestSkill1 > totalTestSkill2) {
             player1.PONTOS++;
             console.log(`🏆🚨 ${player1.NOME} venceu a rodada ${round} `);
-        }
-        if (totalTestSkill2 > totalTestSkill1) {
+        }else if (totalTestSkill2 > totalTestSkill1) {
             player2.PONTOS++;
             console.log(`🏆🚨 ${player2.NOME} venceu a rodada ${round} `);
-        }
-
-        if (totalTestSkill1 === totalTestSkill2) {
+        }else{
             console.log(`🏆🚨 rodada ${round} empatou! `);
         }
 
         console.log(`🏆🚨 pontuação atual: ${player1.NOME}: ${player1.PONTOS} x ${player2.NOME}: ${player2.PONTOS} `);
         console.log("\n ----------------------------------------------------------------------------------------------");
     }
+    await declareWinner(player1, player2);
+    console.log("\n");
+}
+
+async function declareWinner(player1, player2) {
+    console.log(`🏆🚨 pontuação final: ${player1.NOME}: ${player1.PONTOS} x ${player2.NOME}: ${player2.PONTOS} `);
+    if (player1.PONTOS > player2.PONTOS) {
+        console.log(`🏆🚨 ${player1.NOME} é o campeao!`);
+    }else if (player2.PONTOS > player1.PONTOS) {
+        console.log(`🏆🚨 ${player2.NOME} é o campeao!`);
+    }
+    else{
+        console.log(`🏆🚨 A corrida empatou!`);
+    }
+}
+
+async function exibirarAtributosJogadores(player1, player2) {
+    console.log(`jogador 1: ${player1.NOME}
+             🏎️ velocidade: ${player1.VELOCIDADE}
+             ⤴️ manobrabilidade: ${player1.MANOBRABILIDADE}
+             🗡️ poder: ${player1.PODER} `);
+    console.log(`jogador 2: ${player2.NOME}
+             🏎️ velocidade: ${player2.VELOCIDADE}
+             ⤴️ manobrabilidade: ${player2.MANOBRABILIDADE}
+             🗡️ poder: ${player2.PODER} `);
 }
 
 (async function main()
 {
-    console.log(`jogador 1: ${player1.NOME}
-             🏎️ velocidade: ${player1.VELOCIDADE} 
-             ⤴️ manobrabilidade: ${player1.MANOBRABILIDADE} 
-             🗡️ poder: ${player1.PODER} `);
-    console.log(`jogador 2: ${player2.NOME}
-             🏎️ velocidade: ${player2.VELOCIDADE} 
-             ⤴️ manobrabilidade: ${player2.MANOBRABILIDADE} 
-             🗡️ poder: ${player2.PODER} `);
+    await exibirarAtributosJogadores(player1, player2);
     console.log(`🏆🚨 corrida entre ${player1.NOME} e ${player2.NOME} começando!`)
     console.log("\n");
 
