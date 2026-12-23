@@ -8,8 +8,9 @@ async function main()
 //     await productsService.getFullName(1, "Produto 1");
 //     await productsService.getProductName("Produto 2");
 
-    console.log("ambiente producao: " + config.production);
-    console.log("versão: " + config.version);
+    console.log("ambiente producao: " + config.devArea.production);
+    console.log("versão: " + config.devArea.version);
+    console.log("dispositivo: " + config.client.device);
  }
 
 main();
