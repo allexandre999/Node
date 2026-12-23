@@ -1,10 +1,15 @@
 const productsService = require("./service/products.js");
+const config = require("./service/config.js");
 
 async function main()
 {
-    console.log("olá meu nome é system");
-    await productsService.getFullName(1, "Produto 1");
-    await productsService.getProductName("Produto 2");
-}
+    console.log("carrinho de compras: ");
+//     console.log("version: " + config.version);
+//     await productsService.getFullName(1, "Produto 1");
+//     await productsService.getProductName("Produto 2");
+
+    console.log("ambiente producao: " + config.production);
+    console.log("versão: " + config.version);
+ }
 
 main();
