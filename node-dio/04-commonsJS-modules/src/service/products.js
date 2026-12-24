@@ -1,5 +1,3 @@
-const { version } = require("react");
-
 //Hidden const
 const apiURL = 
 {
