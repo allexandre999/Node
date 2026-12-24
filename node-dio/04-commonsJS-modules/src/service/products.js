@@ -1,43 +1,61 @@
-async function getFullName(nrProductID, nmProductName) 
+const { version } = require("react");
+
+//Hidden const
+const apiURL = 
+{
+    url: "https://api.example.com/products",
+    method: "GET",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer your_api_token_here"
+    }
+}
+
+//Hidden Function 
+async function doBreakLine()
 {
     console.log("\n");
+}
+
+async function getFullName(nrProductID, nmProductName) 
+{
+    await doBreakLine();
     console.log("product: "+nrProductID+"--"+nmProductName);
 }
 
 async function getProductName(nmProductName) 
 {
-    console.log("\n");
+    await doBreakLine();
     console.log("product: "+nmProductName);
 }
 
 async function getProductPrice(nrProductID, vlProductPrice)
 {
-    console.log("\n");
+    await doBreakLine();
     console.log("product: "+nrProductID+"--"+vlProductPrice);
 }
 
 async function getProductStock(nrProductID, qtProductStock)
 {
-    console.log("\n");
+    await doBreakLine();
     console.log("product: "+nrProductID+"--"+qtProductStock);
 }
 
 async function getProductCategory(nrProductID, nmProductCategory)
 {
-    console.log("\n");
+    await doBreakLine();
     console.log("product: "+nrProductID+"--"+nmProductCategory);
 }
 
 async function getProductDescription(nrProductID, dsProductDescription)
 {
-    console.log("\n");
+    await doBreakLine();
     console.log("product: "+nrProductID+"--"+dsProductDescription);
 }   
 
-async function getProductType(nrProductID, nmproductType)
-{
-    console.log("\n");
-    console.log("product: "+nrProductID+"--"+nmproductType);
+const productType = {
+    version: "digital",
+    tax: "x1",
 }
 
 module.exports = {
@@ -47,5 +65,5 @@ module.exports = {
     getProductStock,
     getProductCategory,
     getProductDescription,
-    getProductType,
+    productType,
 };
